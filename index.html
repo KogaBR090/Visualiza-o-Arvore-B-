@@ -1,0 +1,98 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Visualizador de Árvores</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Sans:wght@400;500;600;700&display=swap" rel="stylesheet" />
+    <link rel="stylesheet" href="styles.css" />
+  </head>
+  <body>
+    <div class="app-shell">
+      <header class="hero">
+      </header>
+
+      <section class="panel controls-panel">
+        <div class="controls-grid">
+            <label>
+              Comparar com
+              <select id="compareTypeSelect">
+                <option value="bst">Árvore Binária de Busca</option>
+                <option value="btree">Árvore B</option>
+              </select>
+            </label>
+
+          <label>
+            Operação
+            <select id="operationSelect">
+              <option value="insert">Inserir</option>
+              <option value="remove">Remover</option>
+              <option value="search">Pesquisar</option>
+            </select>
+          </label>
+
+          <label>
+            Valor
+            <input id="valueInput" type="number" placeholder="Ex.: 42" />
+          </label>
+
+          <label>
+            Ordem da B+ Tree
+            <input id="orderInput" type="number" min="3" max="8" value="4" />
+          </label>
+
+          <label>
+            Escala
+            <div style="display:flex;gap:8px;align-items:center">
+              <input id="scaleInput" type="range" min="0.6" max="2" step="0.1" value="1" />
+              <span id="scaleLabel">100%</span>
+            </div>
+          </label>
+
+          <button id="executeButton" class="primary-button">Executar</button>
+          <button id="randomButton" class="secondary-button">Exemplo aleatório</button>
+          <button id="clearButton" class="ghost-button">Limpar tudo</button>
+        </div>
+
+        <div class="controls-grid secondary-row">
+          <label>
+            Números iniciais
+            <input id="seedInput" type="text" value="18, 5, 27, 3, 9, 12, 30, 45, 2, 7" />
+          </label>
+
+          <button id="loadSeedButton" class="secondary-button">Carregar dados</button>
+        </div>
+
+        <div id="messageBar" class="message-bar">Pronto para iniciar a comparação.</div>
+      </section>
+
+      <!-- Estatísticas removidas; status mostrado na barra de mensagem -->
+
+      <section class="trees-grid">
+        <article class="panel tree-panel">
+          <div class="panel-header">
+            <div>
+              <p class="panel-kicker">Estrutura balanceada por blocos</p>
+              <!-- título oculto para manter a visualização limpa -->
+            </div>
+          </div>
+          <div id="leftTreeCanvas" class="tree-canvas"></div>
+        </article>
+
+        <article class="panel tree-panel">
+          <div class="panel-header">
+            <div>
+              <p class="panel-kicker" id="rightTreeKicker">Estrutura binária clássica</p>
+              <h2 id="rightTreeTitle">Árvore Binária de Busca</h2>
+            </div>
+          </div>
+          <div id="rightTreeCanvas" class="tree-canvas"></div>
+        </article>
+      </section>
+    </div>
+
+    <script type="module" src="app.js"></script>
+  </body>
+</html>
